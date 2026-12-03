@@ -25,7 +25,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/main.js",
       "bundledExampleId": "reading-companion-plugin",
-      "stars": 0,
+      "stars": 9,
+      "updatedAt": "2026-12-03T17:13:40Z",
       "tags": [
         "官方示例",
         "SDK v1",
