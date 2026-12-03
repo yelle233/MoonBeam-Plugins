@@ -1,0 +1,88 @@
+name: Handle Plugin Submission Issue
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  submit:
+    if: contains(github.event.issue.labels.*.name, 'plugin-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate & update plugins.json
+        id: process_issue
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/handle-submission-issue.mjs
+
+      - name: Report validation error
+        if: steps.process_issue.outcome == 'failure'
+        uses: actions/github-script@v7
+        env:
+          ERROR_MESSAGE: ${{ steps.process_issue.outputs.error_message }}
+        with:
+          script: |
+            const msg = process.env.ERROR_MESSAGE || '未能通过自动化格式与仓库校验，请检查工作流日志。'
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `自动校验未通过：\n\n> ${msg}\n\n修正 Issue 内容或对应仓库文件后，重新编辑 / 重开此 Issue 即可再次触发检查。`
+            })
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ['needs-revision']
+            })
+            core.setFailed(msg)
+
+      - name: Rebuild registry.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-registry.mjs
+
+      - name: Create Pull Request
+        id: create_pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "feat(registry): add ${{ steps.process_issue.outputs.plugin_id }}"
+          branch: "submit/${{ steps.process_issue.outputs.plugin_id }}-issue-${{ github.event.issue.number }}"
+          delete-branch: true
+          title: "feat(registry): 收录插件 ${{ steps.process_issue.outputs.plugin_name }} (${{ steps.process_issue.outputs.plugin_id }})"
+          body: |
+            自动生成自插件提交 Issue #${{ github.event.issue.number }}
+
+            - 插件 ID: `${{ steps.process_issue.outputs.plugin_id }}`
+            - 仓库: `${{ steps.process_issue.outputs.plugin_repo }}`
+
+            Closes #${{ github.event.issue.number }}
+
+      - name: Comment PR link on Issue
+        if: steps.create_pr.outputs.pull-request-url != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prUrl = '${{ steps.create_pr.outputs.pull-request-url }}'
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `已通过 ` + '`manifest.json`' + ` 与入口文件校验，并自动创建收录 PR：${prUrl}\n\n等待维护者审核合并后，该插件将在下一次索引同步后出现在 MoonBeam「社区市场」中。`
+            })

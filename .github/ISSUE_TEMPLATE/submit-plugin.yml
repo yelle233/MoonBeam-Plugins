@@ -1,0 +1,58 @@
+name: 提交 MoonBeam 插件到社区市场
+description: 填写你的公开插件仓库地址，自动化脚本将校验 manifest.json 并生成合并请求
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢向 MoonBeam（月光）社区插件市场提交插件！
+        请确保你的公开 GitHub 仓库根目录（或指定子目录）中包含合法的 `manifest.json` 与入口脚本（默认为 `main.js`）。提交后工作流会自动校验并发起收录 PR。
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库地址
+      description: 填写 `owner/repo` 或完整仓库链接（例如 `yourname/moonbeam-plugin-example`）
+      placeholder: owner/moonbeam-plugin-name
+    validations:
+      required: true
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 插件 ID（可选）
+      description: 需与仓库中 manifest.json 的 id 一致；留空将自动从 manifest.json 读取
+      placeholder: my-awesome-plugin
+    validations:
+      required: false
+  - type: input
+    id: subdir
+    attributes:
+      label: 仓库子目录（可选）
+      description: 如果插件位于仓库子目录（例如 `packages/my-plugin`），请在此填写；根目录留空即可
+      placeholder: ""
+    validations:
+      required: false
+  - type: input
+    id: tags
+    attributes:
+      label: 分类标签（可选）
+      description: 使用英文逗号分隔，最多 5 个，例如：AI, 批注, 效率
+      placeholder: AI, 效率
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明（可选）
+      description: 简述插件亮点、适用场景或特别注意事项
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 仓库为公开状态，且包含合法的 manifest.json 与入口文件（main.js）
+          required: true
+        - label: 插件权限声明真实最小化，不包含未声明的数据外传行为
+          required: true

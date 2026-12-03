@@ -1,0 +1,27 @@
+name: Validate Registry PR
+
+on:
+  pull_request:
+    paths:
+      - 'plugins.json'
+      - 'scripts/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate plugins.json schema
+        run: node scripts/validate-manifest.mjs plugins.json
+
+      - name: Check remote plugin manifests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-registry.mjs --check-only
