@@ -32,6 +32,32 @@
         "SDK v1",
         "跨端通用"
       ]
+    },
+    {
+      "id": "moonbeam-corner-breakout",
+      "name": "右侧栏弹球小游戏",
+      "version": "1.1.0",
+      "description": "在阅读文档右侧栏右下角添加弹球小游戏，支持鼠标/键盘操控、多关卡与最高分记录。",
+      "author": "yelle233",
+      "repo": "yelle233/MBP_test",
+      "minAppVersion": "1.0.4",
+      "isDesktopOnly": true,
+      "permissions": [
+        "ui:styles",
+        "ui:commands"
+      ],
+      "homepage": "https://github.com/yelle233/MBP_test",
+      "zipUrl": "https://github.com/yelle233/MBP_test/releases/download/v1.1.0/moonbeam-corner-breakout-v1.1.0.zip",
+      "manifestUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/manifest.json",
+      "mainUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/main.js",
+      "stylesUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/styles.css",
+      "stars": 0,
+      "updatedAt": "2026-12-04T02:17:17Z",
+      "tags": [
+        "小游戏",
+        "娱乐",
+        "桌面端"
+      ]
     }
   ]
 }
