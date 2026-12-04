@@ -150,6 +150,13 @@ jobs:
               issue_number: context.issue.number,
               body: `已通过 \`manifest.json\` 与入口文件校验，检测到白名单作者 \`@${author}\`，已自动创建并合并收录 PR：${prUrl}\n\n\`plugins.json\` 与 \`registry.json\` 已同步更新，插件现已上线至 MoonBeam「社区市场」。`
             })
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            })
 
       - name: Comment PR link for manual review
         if: steps.trust_check.outputs.is_trusted != 'true' && steps.create_pr.outputs.pull-request-number != ''
