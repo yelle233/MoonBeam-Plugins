@@ -57,6 +57,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build-registry.mjs
 
+      - name: Check trusted author whitelist
+        id: trust_check
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVENT_SENDER: ${{ github.event.sender.login }}
+        run: node scripts/check-trusted-author.mjs
+
       - name: Create Pull Request
         id: create_pr
         uses: peter-evans/create-pull-request@v7
@@ -74,15 +81,87 @@ jobs:
 
             Closes #${{ github.event.issue.number }}
 
-      - name: Comment PR link on Issue
-        if: steps.create_pr.outputs.pull-request-url != ''
+      - name: Auto-merge PR for trusted author
+        if: steps.trust_check.outputs.is_trusted == 'true' && steps.create_pr.outputs.pull-request-number != ''
         uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+          PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+          PR_BRANCH: submit/${{ steps.process_issue.outputs.plugin_id }}-issue-${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
         with:
           script: |
-            const prUrl = '${{ steps.create_pr.outputs.pull-request-url }}'
+            const prNumber = Number(process.env.PR_NUMBER)
+            const prUrl = process.env.PR_URL
+            const branch = process.env.PR_BRANCH
+            const author = process.env.ISSUE_AUTHOR || ''
+            const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+            let merged = false
+            let lastError = null
+            for (let attempt = 0; attempt < 4; attempt += 1) {
+              try {
+                await github.rest.pulls.merge({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: prNumber,
+                  merge_method: 'squash'
+                })
+                merged = true
+                break
+              } catch (error) {
+                lastError = error
+                const status = error && error.status
+                if ((status === 405 || status === 409) && attempt < 3) {
+                  await sleep((attempt + 2) * 1000)
+                  continue
+                }
+                break
+              }
+            }
+
+            if (!merged) {
+              const message = lastError instanceof Error ? lastError.message : String(lastError || 'unknown error')
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `已通过校验并创建收录 PR：${prUrl}\n\n检测到白名单作者，但自动合并暂时失败（${message}）。请维护者手动合并该 PR；合并后插件将同步上线至 MoonBeam「社区市场」。`
+              })
+              core.setFailed(`Auto-merge failed for PR #${prNumber}: ${message}`)
+              return
+            }
+
+            try {
+              await github.rest.git.deleteRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: `heads/${branch}`
+              })
+            } catch (error) {
+              if (error && error.status !== 404 && error.status !== 422) {
+                throw error
+              }
+            }
+
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `已通过 ` + '`manifest.json`' + ` 与入口文件校验，并自动创建收录 PR：${prUrl}\n\n等待维护者审核合并后，该插件将在下一次索引同步后出现在 MoonBeam「社区市场」中。`
+              body: `已通过 \`manifest.json\` 与入口文件校验，检测到白名单作者 \`@${author}\`，已自动创建并合并收录 PR：${prUrl}\n\n\`plugins.json\` 与 \`registry.json\` 已同步更新，插件现已上线至 MoonBeam「社区市场」。`
+            })
+
+      - name: Comment PR link for manual review
+        if: steps.trust_check.outputs.is_trusted != 'true' && steps.create_pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v7
+        env:
+          PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+        with:
+          script: |
+            const prUrl = process.env.PR_URL
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `已通过 \`manifest.json\` 与入口文件校验，并自动创建收录 PR：${prUrl}\n\n当前为外部提交，需等待维护者人工审核合并；合并后插件将同步上线至 MoonBeam「社区市场」。`
             })

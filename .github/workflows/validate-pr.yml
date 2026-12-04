@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'plugins.json'
+      - 'trusted-authors.json'
       - 'scripts/**'
 
 jobs:
@@ -20,6 +21,9 @@ jobs:
 
       - name: Validate plugins.json schema
         run: node scripts/validate-manifest.mjs plugins.json
+
+      - name: Validate trusted-authors.json
+        run: node scripts/check-trusted-author.mjs --validate
 
       - name: Check remote plugin manifests
         env:

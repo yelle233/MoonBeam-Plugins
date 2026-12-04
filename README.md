@@ -5,7 +5,7 @@
 ## 架构说明
 
 1. **轻量登记 (`plugins.json`)**：仅记录每个插件的 `id` 与 GitHub `repo`（可选 `subdir` / `tags`）。
-2. **Issue 自动提交 (`.github/workflows/submit-plugin.yml`)**：开发者通过 [提交插件 Issue](https://github.com/yelle233/MoonBeam-Plugins/issues/new?template=submit-plugin.yml) 填写仓库地址后，工作流会自动拉取远端 `manifest.json` 校验并生成收录 PR。
+2. **Issue 自动提交 (`.github/workflows/submit-plugin.yml`)**：开发者通过 [提交插件 Issue](https://github.com/yelle233/MoonBeam-Plugins/issues/new?template=submit-plugin.yml) 填写仓库地址后，工作流会自动拉取远端 `manifest.json` 校验并生成收录 PR。若 Issue 作者与触发者都在 [`trusted-authors.json`](./trusted-authors.json) 白名单内，PR 将自动合并上线；外部提交则保留 PR，等待维护者人工审核合并。
 3. **定时聚合索引 (`.github/workflows/sync-registry.yml`)**：每 6 小时自动同步各插件仓库的 `manifest.json`、最新 Release `.zip` 资产、Star 数与更新时间，生成客户端直连读取的 [`registry.json`](./registry.json)。
 4. **客户端直装与兜底**：MoonBeam「设置 → 插件市场 → 社区市场」默认读取本仓库 `registry.json`（并内置 jsDelivr CDN 回退），也支持直接粘贴任意 `owner/repo` 或 GitHub 仓库链接免审核测试安装。
 
