@@ -22,7 +22,20 @@
         "ai:chat"
       ],
       "homepage": "https://github.com/yelle233/MoonBeam/tree/main/examples/reading-companion-plugin",
-      "tags": ["官方示例", "SDK v1", "跨端通用"]
+      "tags": [
+        "官方示例",
+        "SDK v1",
+        "跨端通用"
+      ]
+    },
+    {
+      "id": "moonbeam-corner-breakout",
+      "repo": "yelle233/MBP_test",
+      "tags": [
+        "小游戏",
+        "娱乐",
+        "桌面端"
+      ]
     }
   ]
 }
