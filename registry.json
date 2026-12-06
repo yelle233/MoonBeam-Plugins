@@ -27,7 +27,7 @@
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/styles.css",
       "bundledExampleId": "reading-companion-plugin",
       "stars": 14,
-      "updatedAt": "2026-12-05T17:42:48Z",
+      "updatedAt": "2026-12-06T15:27:40Z",
       "tags": [
         "官方示例",
         "SDK v1",
@@ -58,6 +58,31 @@
         "小游戏",
         "娱乐",
         "桌面端"
+      ]
+    },
+    {
+      "id": "moonbeam-custom-backgrounds",
+      "name": "自定义背景图片",
+      "version": "1.0.0",
+      "description": "从本地选择图片，独立设置书架和阅读页的背景、位置、缩放方式与不透明度。",
+      "author": "MoonBeam Community",
+      "repo": "yelle233/moonbeam-custom-backgrounds",
+      "minAppVersion": "1.0.5",
+      "isDesktopOnly": false,
+      "permissions": [
+        "ui:panel",
+        "ui:styles"
+      ],
+      "homepage": "https://github.com/yelle233/moonbeam-custom-backgrounds",
+      "zipUrl": "https://github.com/yelle233/moonbeam-custom-backgrounds/releases/download/v1.0.0/moonbeam-custom-backgrounds-1.0.0.zip",
+      "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/manifest.json",
+      "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/main.js",
+      "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/styles.css",
+      "stars": 0,
+      "updatedAt": "2026-12-06T15:38:52Z",
+      "tags": [
+        "背景图片",
+        "自定义外观"
       ]
     }
   ]
