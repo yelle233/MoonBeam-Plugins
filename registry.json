@@ -63,23 +63,23 @@
     {
       "id": "moonbeam-custom-backgrounds",
       "name": "自定义背景图片",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "从本地选择图片，独立设置书架和阅读页的背景、位置、缩放方式与不透明度。",
       "author": "yelle233",
       "repo": "yelle233/moonbeam-custom-backgrounds",
-      "minAppVersion": "1.0.5",
+      "minAppVersion": "1.0.6",
       "isDesktopOnly": false,
       "permissions": [
         "ui:panel",
         "ui:styles"
       ],
       "homepage": "https://github.com/yelle233/moonbeam-custom-backgrounds",
-      "zipUrl": "https://github.com/yelle233/moonbeam-custom-backgrounds/releases/download/v1.0.1/moonbeam-custom-backgrounds-1.0.1.zip",
+      "zipUrl": "https://github.com/yelle233/moonbeam-custom-backgrounds/releases/download/v1.0.2/moonbeam-custom-backgrounds-1.0.2.zip",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/main.js",
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/styles.css",
       "stars": 0,
-      "updatedAt": "2026-12-06T15:53:20Z",
+      "updatedAt": "2026-12-06T16:38:57Z",
       "tags": [
         "背景图片",
         "自定义外观"
