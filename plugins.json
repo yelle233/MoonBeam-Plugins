@@ -36,6 +36,14 @@
         "娱乐",
         "桌面端"
       ]
+    },
+    {
+      "id": "moonbeam-custom-backgrounds",
+      "repo": "yelle233/moonbeam-custom-backgrounds",
+      "tags": [
+        "背景图片",
+        "自定义外观"
+      ]
     }
   ]
 }
