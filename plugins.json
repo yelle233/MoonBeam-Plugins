@@ -44,6 +44,15 @@
         "背景图片",
         "自定义外观"
       ]
+    },
+    {
+      "id": "moonbeam-liquid-glass",
+      "repo": "yelle233/moonbeam-liquid-glass",
+      "tags": [
+        "液态玻璃",
+        "外观样式",
+        "跨端通用"
+      ]
     }
   ]
 }
