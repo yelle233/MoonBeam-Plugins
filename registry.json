@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "source": "https://github.com/yelle233/MoonBeam-Plugins",
   "plugins": [
     {
@@ -26,8 +26,8 @@
       "mainUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/main.js",
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/styles.css",
       "bundledExampleId": "reading-companion-plugin",
-      "stars": 32,
-      "updatedAt": "2026-12-14T03:55:27Z",
+      "stars": 33,
+      "updatedAt": "2026-12-15T06:40:45Z",
       "tags": [
         "官方示例",
         "SDK v1",
