@@ -53,6 +53,15 @@
         "外观样式",
         "跨端通用"
       ]
+    },
+    {
+      "id": "moonbeam-docsite-profiles",
+      "repo": "BandieraRosa/moonbeam-docsite-profiles",
+      "tags": [
+        "文档站",
+        "功能拓展",
+        "效率提升"
+      ]
     }
   ]
 }

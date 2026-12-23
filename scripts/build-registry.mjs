@@ -130,6 +130,39 @@ async function resolvePluginEntry(sourceEntry, prevById) {
     }
   }
 
+  const categories =
+    (Array.isArray(remoteManifest?.categories) && remoteManifest.categories.length > 0
+      ? remoteManifest.categories
+      : undefined) ||
+    (Array.isArray(sourceEntry.categories) && sourceEntry.categories.length > 0
+      ? sourceEntry.categories
+      : undefined) ||
+    (Array.isArray(prev?.categories) && prev.categories.length > 0 ? prev.categories : undefined)
+  const platforms =
+    (Array.isArray(remoteManifest?.platforms) && remoteManifest.platforms.length > 0
+      ? remoteManifest.platforms
+      : undefined) ||
+    (Array.isArray(sourceEntry.platforms) && sourceEntry.platforms.length > 0
+      ? sourceEntry.platforms
+      : undefined) ||
+    (Array.isArray(prev?.platforms) && prev.platforms.length > 0 ? prev.platforms : undefined)
+
+  let coverUrl =
+    typeof sourceEntry.coverUrl === 'string' && /^https:\/\//i.test(sourceEntry.coverUrl.trim())
+      ? sourceEntry.coverUrl.trim()
+      : undefined
+  if (!coverUrl && remoteManifest?.cover) {
+    const candidateCover = buildRawUrl(repo, branch, subdir, remoteManifest.cover)
+    try {
+      if (await urlExists(candidateCover)) coverUrl = candidateCover
+    } catch {
+      // ignore cover check failure
+    }
+  }
+  if (!coverUrl && typeof prev?.coverUrl === 'string' && /^https:\/\//i.test(prev.coverUrl.trim())) {
+    coverUrl = prev.coverUrl.trim()
+  }
+
   const tags = Array.isArray(sourceEntry.tags)
     ? sourceEntry.tags.filter((t) => typeof t === 'string' && t.trim()).map((t) => t.trim())
     : prev?.tags
@@ -144,6 +177,8 @@ async function resolvePluginEntry(sourceEntry, prevById) {
     ...(minAppVersion ? { minAppVersion } : {}),
     isDesktopOnly,
     permissions,
+    ...(categories ? { categories } : {}),
+    ...(platforms ? { platforms } : {}),
     homepage:
       sourceEntry.homepage ||
       remoteManifest?.homepage ||
@@ -152,6 +187,7 @@ async function resolvePluginEntry(sourceEntry, prevById) {
     manifestUrl,
     mainUrl,
     ...(stylesUrl ? { stylesUrl } : {}),
+    ...(coverUrl ? { coverUrl } : {}),
     ...(sourceEntry.bundledExampleId ? { bundledExampleId: sourceEntry.bundledExampleId } : {}),
     stars,
     ...(updatedAt ? { updatedAt } : {}),
