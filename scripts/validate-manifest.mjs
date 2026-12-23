@@ -9,8 +9,73 @@ export const ALLOWED_PERMISSIONS = new Set([
   'markdown:transform',
   'notes:export',
   'network:fetch',
-  'ai:chat'
+  'ai:chat',
+  'ai:vision',
+  'library:read',
+  'notes:write',
+  'reader:control',
+  'sites:profile',
+  'comics:source'
 ])
+
+export const ALLOWED_CATEGORIES = new Set([
+  'functionality',
+  'appearance',
+  'entertainment',
+  'productivity'
+])
+
+export const ALLOWED_PLATFORMS = new Set([
+  'windows',
+  'macos',
+  'linux',
+  'android'
+])
+
+const COVER_EXT_RE = /\.(?:png|jpe?g|webp)$/i
+
+function isSafeRelativeAsset(filePath) {
+  if (typeof filePath !== 'string') return false
+  const trimmed = filePath.trim()
+  if (!trimmed || trimmed.startsWith('/') || trimmed.startsWith('\\')) return false
+  if (/^[a-zA-Z]:/.test(trimmed)) return false
+  const parts = trimmed.split(/[/\\]+/)
+  return parts.every((seg) => seg !== '' && seg !== '.' && seg !== '..')
+}
+
+function normalizeRelativeAsset(filePath) {
+  return filePath.trim().replace(/\\/g, '/').replace(/^(?:\.\/)+/, '')
+}
+
+function filterAllowedKeys(value, allowed) {
+  if (!Array.isArray(value)) return []
+  const items = []
+  for (const entry of value) {
+    if (typeof entry === 'string' && allowed.has(entry) && !items.includes(entry)) {
+      items.push(entry)
+    }
+  }
+  return items
+}
+
+function validateJsonAssetList(raw, field, noun) {
+  if (raw === undefined) return { ok: true, items: [] }
+  if (!Array.isArray(raw)) {
+    return { ok: false, error: `manifest.${field} 必须是相对路径数组` }
+  }
+  if (raw.length > 16) {
+    return { ok: false, error: `manifest.${field} 最多包含 16 个${noun}` }
+  }
+  const items = []
+  for (const item of raw) {
+    if (typeof item !== 'string' || !isSafeRelativeAsset(item) || !/\.json$/i.test(item.trim())) {
+      return { ok: false, error: `manifest.${field} 只能包含安全的相对 .json 文件路径` }
+    }
+    const norm = item.trim().replace(/\\/g, '/')
+    if (!items.includes(norm)) items.push(norm)
+  }
+  return { ok: true, items }
+}
 
 /**
  * Normalize a GitHub repo input such as:
@@ -58,6 +123,29 @@ export function validatePluginManifest(raw) {
     }
   }
 
+  const siteProfilesRes = validateJsonAssetList(raw.siteProfiles, 'siteProfiles', '画像文件')
+  if (!siteProfilesRes.ok) return siteProfilesRes
+  const siteProfiles = siteProfilesRes.items
+  if (siteProfiles.length > 0 && !permissions.includes('sites:profile')) {
+    return { ok: false, error: '声明 siteProfiles 时必须在 permissions 中包含 sites:profile' }
+  }
+
+  const comicSourcesRes = validateJsonAssetList(raw.comicSources, 'comicSources', '图源文件')
+  if (!comicSourcesRes.ok) return comicSourcesRes
+  const comicSources = comicSourcesRes.items
+  if (comicSources.length > 0 && !permissions.includes('comics:source')) {
+    return { ok: false, error: '声明 comicSources 时必须在 permissions 中包含 comics:source' }
+  }
+
+  const rawCover = typeof raw.cover === 'string' ? raw.cover.trim() : ''
+  const cover = rawCover ? normalizeRelativeAsset(rawCover) : ''
+  if (rawCover && (!cover || !isSafeRelativeAsset(cover) || /[:?#%]/.test(cover) || !COVER_EXT_RE.test(cover))) {
+    return { ok: false, error: 'manifest.cover 必须是指向 PNG、JPEG 或 WebP 图片的相对路径' }
+  }
+
+  const categories = filterAllowedKeys(raw.categories, ALLOWED_CATEGORIES)
+  const platforms = filterAllowedKeys(raw.platforms, ALLOWED_PLATFORMS)
+
   return {
     ok: true,
     manifest: {
@@ -72,6 +160,11 @@ export function validatePluginManifest(raw) {
       isDesktopOnly: Boolean(raw.isDesktopOnly),
       main: typeof raw.main === 'string' && raw.main.trim() ? raw.main.trim() : 'main.js',
       ...(typeof raw.styles === 'string' && raw.styles.trim() ? { styles: raw.styles.trim() } : {}),
+      ...(siteProfiles.length > 0 ? { siteProfiles } : {}),
+      ...(comicSources.length > 0 ? { comicSources } : {}),
+      ...(cover ? { cover } : {}),
+      ...(categories.length > 0 ? { categories } : {}),
+      ...(platforms.length > 0 ? { platforms } : {}),
       permissions,
       ...(typeof raw.homepage === 'string' && raw.homepage.trim()
         ? { homepage: raw.homepage.trim() }
