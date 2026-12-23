@@ -21,12 +21,22 @@
         "notes:export",
         "ai:chat"
       ],
+      "categories": [
+        "functionality",
+        "productivity"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "homepage": "https://github.com/yelle233/MoonBeam/tree/main/examples/reading-companion-plugin",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/main.js",
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/styles.css",
+      "coverUrl": "https://raw.githubusercontent.com/yelle233/MoonBeam/main/examples/reading-companion-plugin/cover.webp",
       "bundledExampleId": "reading-companion-plugin",
-      "stars": 36,
+      "stars": 37,
       "updatedAt": "2026-12-21T02:27:37Z",
       "tags": [
         "官方示例",
@@ -48,10 +58,20 @@
         "ui:panel",
         "ui:commands"
       ],
+      "categories": [
+        "appearance"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
       "homepage": "https://github.com/yelle233/moonbeam-liquid-glass",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/main.js",
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/styles.css",
+      "coverUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/cover.webp",
       "stars": 1,
       "updatedAt": "2026-12-17T01:39:14Z",
       "tags": [
@@ -99,16 +119,59 @@
         "ui:panel",
         "ui:styles"
       ],
+      "categories": [
+        "appearance"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "homepage": "https://github.com/yelle233/moonbeam-custom-backgrounds",
       "zipUrl": "https://github.com/yelle233/moonbeam-custom-backgrounds/releases/download/v1.0.2/moonbeam-custom-backgrounds-1.0.2.zip",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/main.js",
       "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/styles.css",
+      "coverUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/cover.webp",
       "stars": 0,
       "updatedAt": "2026-12-06T16:38:57Z",
       "tags": [
         "背景图片",
         "自定义外观"
+      ]
+    },
+    {
+      "id": "moonbeam-docsite-profiles",
+      "name": "Docusaurus / VitePress / MkDocs 文档站支持",
+      "version": "0.3.1",
+      "description": "文档站框架画像扩展：基于 MoonBeam 声明式 siteProfiles 契约，为 Docusaurus、VitePress 与 MkDocs（含 Material for MkDocs）提供落地页跳转、挂载根回溯、多级枚举回退、跨页侧栏合并、版本/语言隔离与提示框保留。",
+      "author": "BandieraRosa",
+      "repo": "BandieraRosa/moonbeam-docsite-profiles",
+      "minAppVersion": "1.0.9",
+      "isDesktopOnly": false,
+      "permissions": [
+        "sites:profile"
+      ],
+      "categories": [
+        "functionality",
+        "productivity"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "homepage": "https://github.com/BandieraRosa/moonbeam-docsite-profiles",
+      "zipUrl": "https://github.com/BandieraRosa/moonbeam-docsite-profiles/releases/download/v0.3.1/moonbeam-docsite-profiles-0.3.1.zip",
+      "manifestUrl": "https://raw.githubusercontent.com/BandieraRosa/moonbeam-docsite-profiles/main/manifest.json",
+      "mainUrl": "https://raw.githubusercontent.com/BandieraRosa/moonbeam-docsite-profiles/main/main.js",
+      "stars": 0,
+      "updatedAt": "2026-12-23T10:26:10Z",
+      "tags": [
+        "文档站",
+        "功能拓展",
+        "效率提升"
       ]
     }
   ]
