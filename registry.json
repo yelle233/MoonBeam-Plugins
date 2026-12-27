@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "source": "https://github.com/yelle233/MoonBeam-Plugins",
   "plugins": [
     {
@@ -70,7 +70,6 @@
       "homepage": "https://github.com/yelle233/moonbeam-liquid-glass",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/main.js",
-      "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/styles.css",
       "coverUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-liquid-glass/main/cover.webp",
       "stars": 1,
       "updatedAt": "2026-12-17T01:39:14Z",
@@ -88,7 +87,7 @@
       "author": "yelle233",
       "repo": "yelle233/MBP_test",
       "minAppVersion": "1.0.4",
-      "isDesktopOnly": true,
+      "isDesktopOnly": false,
       "permissions": [
         "ui:styles",
         "ui:commands"
@@ -97,7 +96,6 @@
       "zipUrl": "https://github.com/yelle233/MBP_test/releases/download/v1.1.0/moonbeam-corner-breakout-v1.1.0.zip",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/main.js",
-      "stylesUrl": "https://raw.githubusercontent.com/yelle233/MBP_test/main/styles.css",
       "stars": 0,
       "updatedAt": "2026-12-04T02:17:17Z",
       "tags": [
@@ -131,7 +129,6 @@
       "zipUrl": "https://github.com/yelle233/moonbeam-custom-backgrounds/releases/download/v1.0.2/moonbeam-custom-backgrounds-1.0.2.zip",
       "manifestUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/manifest.json",
       "mainUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/main.js",
-      "stylesUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/styles.css",
       "coverUrl": "https://raw.githubusercontent.com/yelle233/moonbeam-custom-backgrounds/main/cover.webp",
       "stars": 0,
       "updatedAt": "2026-12-06T16:38:57Z",
